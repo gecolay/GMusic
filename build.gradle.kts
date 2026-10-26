@@ -86,7 +86,8 @@ tasks {
         "github" to mapOf("website" to "https://github.com/gecolay/GMusic"),
         "modrinth" to mapOf("website" to "https://modrinth.com/plugin/gmusic"),
         "spigot" to mapOf("website" to "https://www.spigotmc.org/resources/GMusic.84004"),
-        "paper" to mapOf("website" to "https://hangar.papermc.io/gecolay/GMusic")
+        "paper" to mapOf("website" to "https://hangar.papermc.io/gecolay/GMusic"),
+        "curseforge" to mapOf("website" to "https://www.curseforge.com/minecraft/bukkit-plugins/gmusic")
     )
 
     val resourceTasks = sources.mapValues { (sourceName, sourceProps) ->
