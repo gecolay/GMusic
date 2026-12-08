@@ -52,7 +52,7 @@ public class ConfigService {
     public ConfigService(GMusicMain gMusicMain) {
         this.gMusicMain = gMusicMain;
 
-        if(!gMusicMain.getVersionService().isNewerOrVersion(1, 18, 2)) {
+        if(gMusicMain.getVersionService().isNewerOrVersion(1, 18, 2)) {
             try {
                 File configFile = new File(gMusicMain.getDataFolder(), "config.yml");
                 FileConfiguration config = YamlConfiguration.loadConfiguration(configFile);

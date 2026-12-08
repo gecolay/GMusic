@@ -40,6 +40,8 @@ One plugin jar supports every server version from 1.13 to the newest one.
   - To change code for all versions: edit it in the module that owns the file, and check the newer modules that override it.
   - Never edit files in `build/generated`, they are overwritten.
   - Do not add a file to a module if it is identical to the inherited one.
+  - To remove inherited files from a module and all newer ones, list them in `mcv.removedSources` of the module
+    (comma-separated patterns relative to the module package, e.g. `entity/**`).
 - Core loads the module class `model.gui.MusicInputGUI` by name (`VersionService` for the availability check, `MusicGUI`
   to create it). It implements the core interface `dev.geco.gmusic.model.gui.MusicInputGUI`. Keep its name and constructor.
 - Below 1.18 there is no version module: `VersionService.isAvailable()` is false and the song search in `MusicGUI` is hidden.
