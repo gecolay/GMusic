@@ -34,6 +34,7 @@ public class MusicInputGUI implements dev.geco.gmusic.model.gui.MusicInputGUI {
     private final Listener listener;
     private String input;
 
+    @SuppressWarnings("deprecation")
     public MusicInputGUI(InputCallback call, ValidateCallback validateCall) {
         listener = new Listener() {
 
@@ -81,6 +82,7 @@ public class MusicInputGUI implements dev.geco.gmusic.model.gui.MusicInputGUI {
         Bukkit.getPluginManager().registerEvents(listener, gMusicMain);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void open(LivingEntity entity, String title, ItemStack inputItem) {
         if(!(entity instanceof Player)) return;

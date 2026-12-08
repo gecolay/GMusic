@@ -52,6 +52,7 @@ public class PaperMessageService extends MessageService {
         this.tags = Collections.unmodifiableMap(tags);
     }
 
+    @SuppressWarnings("deprecation")
     public String toFormattedMessage(String text, Object... rawReplaceList) { return org.bukkit.ChatColor.translateAlternateColorCodes(AMPERSAND_CHAR, replaceHexColorsDirectly(formatText(text, rawReplaceList))); }
 
     public void sendMessage(@NotNull CommandSender target, String message, Object... replaceList) {

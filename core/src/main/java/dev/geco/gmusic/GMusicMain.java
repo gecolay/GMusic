@@ -232,6 +232,7 @@ public class GMusicMain extends JavaPlugin {
         if(worldGuardLink != null) worldGuardLink.unregisterFlagHandlers();
     }
 
+    @SuppressWarnings("deprecation")
     private void setupCommands() {
         getCommand("gmusic").setExecutor(new GMusicCommand(this));
         getCommand("gmusic").setTabCompleter(new GMusicTabComplete(this));

@@ -28,6 +28,7 @@ abstract public class MessageService {
     protected final String PREFIX_PLACEHOLDER = "[P]";
     protected final String PREFIX_REPLACE = "&7[&6" + GMusicMain.NAME + "&7]";
     protected final char AMPERSAND_CHAR = '&';
+    @SuppressWarnings("deprecation")
     protected final char COLOR_CHAR = org.bukkit.ChatColor.COLOR_CHAR;
     protected final Pattern HEX_PATTERN = Pattern.compile("#([a-fA-F0-9]{6})");
     protected final GMusicMain gMusicMain;
@@ -89,6 +90,7 @@ abstract public class MessageService {
 
     public String getRawTranslatedMessage(String message, String languageCode, Object... replaceList) { return replaceWithLanguageCode(message == null || message.isEmpty() ? "" : getMessages(languageCode).getString(message, message), languageCode, replaceList); }
 
+    @SuppressWarnings("deprecation")
     public String getLanguageForTarget(CommandSender target) {
         if(!gMusicMain.getConfigService().L_CLIENT_LANG || !(target instanceof Player)) return defaultLanguage;
         String language = ((Player) target).getLocale();

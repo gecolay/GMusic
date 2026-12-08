@@ -29,6 +29,7 @@ public class UpdateService {
         this.gMusicMain = gMusicMain;
     }
 
+    @SuppressWarnings("deprecation")
     public void checkForUpdates() {
         if(!gMusicMain.getConfigService().CHECK_FOR_UPDATE) return;
         checkVersion(() -> {
@@ -41,6 +42,7 @@ public class UpdateService {
         });
     }
 
+    @SuppressWarnings("deprecation")
     public void checkForUpdates(Player player) {
         if(!gMusicMain.getConfigService().CHECK_FOR_UPDATE) return;
         if(!gMusicMain.getPermissionService().hasPermission(player, "Update")) return;
@@ -66,6 +68,7 @@ public class UpdateService {
         }, false);
     }
 
+    @SuppressWarnings("deprecation")
     private void getModrinthVersion(Consumer<String> versionConsumer) {
         gMusicMain.getTaskService().run(() -> {
             try {
@@ -155,6 +158,7 @@ public class UpdateService {
         }
     }
 
+    @SuppressWarnings("deprecation")
     private void setLatestVersion(String version, Runnable runnable) {
         latestVersion = version;
         if(latestVersion == null) {

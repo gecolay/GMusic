@@ -22,15 +22,18 @@ public class PlaceholderAPILink extends PlaceholderExpansion {
     @Override
     public boolean canRegister() { return gMusicMain.isEnabled(); }
 
+    @SuppressWarnings("deprecation")
     @Override
     public @NotNull String getName() { return gMusicMain.getDescription().getName(); }
 
     @Override
     public @NotNull String getIdentifier() { return GMusicMain.NAME.toLowerCase(); }
 
+    @SuppressWarnings("deprecation")
     @Override
     public @NotNull String getAuthor() { return gMusicMain.getDescription().getAuthors().toString(); }
 
+    @SuppressWarnings("deprecation")
     @Override
     public @NotNull String getVersion() { return gMusicMain.getDescription().getVersion(); }
 
