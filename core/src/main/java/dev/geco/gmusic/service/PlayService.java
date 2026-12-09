@@ -243,48 +243,25 @@ public class PlayService {
 
     public void savePlayState(@NotNull UUID uuid, @NotNull PlayState playState) {
         try {
-            String sql = switch(gMusicMain.getDataService().getType()) {
-                case "sqlite" -> """
-                INSERT INTO gmusic_play_state (
-                    uuid,
-                    play_type,
-                    song_id,
-                    tick,
-                    paused
-                )
-                VALUES (?, ?, ?, ?, ?)
-                ON CONFLICT(uuid) DO UPDATE SET
-                    play_type = excluded.play_type,
-                    song_id   = excluded.song_id,
-                    tick      = excluded.tick,
-                    paused    = excluded.paused
-                """;
-
-                default -> """
-                INSERT INTO gmusic_play_state (
-                    uuid,
-                    play_type,
-                    song_id,
-                    tick,
-                    paused
-                )
-                VALUES (?, ?, ?, ?, ?) AS new
-                ON DUPLICATE KEY UPDATE
-                    play_type = new.play_type,
-                    song_id   = new.song_id,
-                    tick      = new.tick,
-                    paused    = new.paused
-                """;
-            };
-
-            gMusicMain.getDataService().execute(
-                    sql,
-                    uuid.toString(),
+            int updated = gMusicMain.getDataService().execute(
+                    "UPDATE gmusic_play_state SET play_type = ?, song_id = ?, tick = ?, paused = ? WHERE uuid = ?",
                     playState.getPlayType().getId(),
                     playState.getSong().getId(),
                     playState.getTickPosition(),
-                    playState.isPaused()
+                    playState.isPaused(),
+                    uuid.toString()
             );
+
+            if(updated == 0) {
+                gMusicMain.getDataService().execute(
+                        "INSERT INTO gmusic_play_state (uuid, play_type, song_id, tick, paused) VALUES (?, ?, ?, ?, ?)",
+                        uuid.toString(),
+                        playState.getPlayType().getId(),
+                        playState.getSong().getId(),
+                        playState.getTickPosition(),
+                        playState.isPaused()
+                );
+            }
         } catch(Throwable e) { gMusicMain.getLogger().log(Level.SEVERE, "Could not save play state", e); }
     }
 

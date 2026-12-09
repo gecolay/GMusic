@@ -222,63 +222,8 @@ public class PlaySettingsService {
         try {
             gMusicMain.getDataService().execute("DELETE FROM gmusic_play_setting_favorite WHERE uuid = ?", uuid.toString());
 
-            String sql = switch(gMusicMain.getDataService().getType()) {
-                case "sqlite" -> """
-                INSERT INTO gmusic_play_setting (
-                    uuid,
-                    play_type,
-                    play_list_mode,
-                    volume,
-                    play_mode,
-                    show_particles,
-                    reverse_mode,
-                    toggle_mode,
-                    `range`,
-                    stereo
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(uuid) DO UPDATE SET
-                    play_type      = excluded.play_type,
-                    play_list_mode = excluded.play_list_mode,
-                    volume         = excluded.volume,
-                    play_mode      = excluded.play_mode,
-                    show_particles = excluded.show_particles,
-                    reverse_mode   = excluded.reverse_mode,
-                    toggle_mode    = excluded.toggle_mode,
-                    `range`        = excluded.`range`,
-                    stereo         = excluded.stereo
-                """;
-
-                default -> """
-                INSERT INTO gmusic_play_setting (
-                    uuid,
-                    play_type,
-                    play_list_mode,
-                    volume,
-                    play_mode,
-                    show_particles,
-                    reverse_mode,
-                    toggle_mode,
-                    `range`,
-                    stereo
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) AS new
-                ON DUPLICATE KEY UPDATE
-                    play_type      = new.play_type,
-                    play_list_mode = new.play_list_mode,
-                    volume         = new.volume,
-                    play_mode      = new.play_mode,
-                    show_particles = new.show_particles,
-                    reverse_mode   = new.reverse_mode,
-                    toggle_mode    = new.toggle_mode,
-                    `range`        = new.`range`,
-                    stereo         = new.stereo,
-                """;
-            };
-
-            gMusicMain.getDataService().execute(
-                    sql,
-                    uuid.toString(),
+            int updated = gMusicMain.getDataService().execute(
+                    "UPDATE gmusic_play_setting SET play_type = ?, play_list_mode = ?, volume = ?, play_mode = ?, show_particles = ?, reverse_mode = ?, toggle_mode = ?, `range` = ?, stereo = ? WHERE uuid = ?",
                     playSettings.getPlayType().getId(),
                     playSettings.getPlayListMode().getId(),
                     playSettings.getVolume(),
@@ -287,8 +232,25 @@ public class PlaySettingsService {
                     playSettings.isReverseMode(),
                     playSettings.isToggleMode(),
                     playSettings.getRange(),
-                    playSettings.isStereo()
+                    playSettings.isStereo(),
+                    uuid.toString()
             );
+
+            if(updated == 0) {
+                gMusicMain.getDataService().execute(
+                        "INSERT INTO gmusic_play_setting (uuid, play_type, play_list_mode, volume, play_mode, show_particles, reverse_mode, toggle_mode, `range`, stereo) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        uuid.toString(),
+                        playSettings.getPlayType().getId(),
+                        playSettings.getPlayListMode().getId(),
+                        playSettings.getVolume(),
+                        playSettings.getPlayMode().getId(),
+                        playSettings.isShowingParticles(),
+                        playSettings.isReverseMode(),
+                        playSettings.isToggleMode(),
+                        playSettings.getRange(),
+                        playSettings.isStereo()
+                );
+            }
 
             if(playSettings.getFavorites().isEmpty()) return;
 

@@ -96,11 +96,11 @@ public class DataService {
 
     public String getType() { return type; }
 
-    public void execute(String query, Object... parameters) throws SQLException {
+    public int execute(String query, Object... parameters) throws SQLException {
         ensureConnection();
         try(PreparedStatement preparedStatement = connection.prepareStatement(query)) {
             for(int i = 1; i <= parameters.length; i++) preparedStatement.setObject(i, parameters[i - 1]);
-            preparedStatement.executeUpdate();
+            return preparedStatement.executeUpdate();
         }
     }
 
