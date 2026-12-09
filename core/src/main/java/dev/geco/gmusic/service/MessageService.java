@@ -25,6 +25,8 @@ import java.util.regex.Pattern;
 
 abstract public class MessageService {
 
+    public record RawReplacement(String text) { }
+
     protected final String PREFIX_PLACEHOLDER = "[P]";
     protected final String PREFIX_REPLACE = "&7[&6" + GMusicMain.NAME + "&7]";
     protected final char AMPERSAND_CHAR = '&';
@@ -42,7 +44,10 @@ abstract public class MessageService {
 
     public FileConfiguration getMessages() { return getMessages(defaultLanguage); }
 
-    public FileConfiguration getMessages(String languageCode) { return messages.getOrDefault(languageCode, new YamlConfiguration()); }
+    public FileConfiguration getMessages(String languageCode) {
+        FileConfiguration lang = messages.get(languageCode);
+        return lang != null ? lang : new YamlConfiguration();
+    }
 
     public void loadMessages() {
         messages.clear();
@@ -58,15 +63,15 @@ abstract public class MessageService {
                     continue;
                 }
                 FileConfiguration lang = YamlConfiguration.loadConfiguration(langFile);
-                InputStream langSteam = gMusicMain.getResource(jarEntry.getName());
-                if(langSteam != null) {
-                    FileConfiguration langSteamConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(langSteam, StandardCharsets.UTF_8));
-                    if(lang.getKeys(true).equals(langSteamConfig.getKeys(true))) continue;
-                    lang.setDefaults(langSteamConfig);
+                InputStream langStream = gMusicMain.getResource(jarEntry.getName());
+                if(langStream != null) {
+                    FileConfiguration langStreamConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(langStream, StandardCharsets.UTF_8));
+                    if(lang.getKeys(true).equals(langStreamConfig.getKeys(true))) continue;
+                    lang.setDefaults(langStreamConfig);
                     YamlConfigurationOptions options = (YamlConfigurationOptions) lang.options();
                     options.parseComments(true).copyDefaults(true).width(500);
                     lang.loadFromString(lang.saveToString());
-                    for(String comments : lang.getKeys(true)) lang.setComments(comments, langSteamConfig.getComments(comments));
+                    for(String comments : lang.getKeys(true)) lang.setComments(comments, langStreamConfig.getComments(comments));
                     lang.save(langFile);
                 } else if(!langFile.exists()) gMusicMain.saveResource(jarEntry.getName(), false);
             }
@@ -102,12 +107,14 @@ abstract public class MessageService {
         for(int count = 0; count < replaceList.length; count += 2) {
             if(replaceList[count] != null && replaceList[count + 1] != null) {
                 String key = replaceList[count].toString();
-                String value = replaceList[count + 1].toString();
+                String value = replaceList[count + 1] instanceof RawReplacement rawReplacement ? rawReplacement.text() : formatReplaceValue(replaceList[count + 1].toString());
                 text = text.replace(key, value);
             }
         }
         return text;
     }
+
+    protected String formatReplaceValue(String value) { return value; }
 
     protected String replaceHexColorsDirectly(String text) {
         Matcher matcher = HEX_PATTERN.matcher(text);

@@ -88,7 +88,7 @@ public class JukeBoxService {
     public void loadJukeboxes() {
         jukeBoxBlocks.clear();
         jukeBoxes.clear();
-        gMusicMain.getTaskService().runDelayed(() -> {
+        gMusicMain.getTaskService().run(() -> {
             try {
                 try(ResultSet jukeBoxData = gMusicMain.getDataService().executeAndGet("SELECT * FROM gmusic_juke_box")) {
                     while(jukeBoxData.next()) {
@@ -120,7 +120,7 @@ public class JukeBoxService {
                     }
                 }
             } catch(Throwable e) { gMusicMain.getLogger().log(Level.SEVERE, "Could not load jukeboxes", e); }
-        }, 0);
+        });
     }
 
     public void unloadJukeboxes() {

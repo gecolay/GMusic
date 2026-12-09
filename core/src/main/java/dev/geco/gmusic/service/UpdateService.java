@@ -1,7 +1,9 @@
 package dev.geco.gmusic.service;
 
 import dev.geco.gmusic.GMusicMain;
+import dev.geco.gmusic.service.message.PaperMessageService;
 import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import java.io.BufferedReader;
@@ -29,27 +31,32 @@ public class UpdateService {
         this.gMusicMain = gMusicMain;
     }
 
-    @SuppressWarnings("deprecation")
     public void checkForUpdates() {
         if(!gMusicMain.getConfigService().CHECK_FOR_UPDATE) return;
         checkVersion(() -> {
             if(isLatestVersion) return;
             for(Player player : Bukkit.getOnlinePlayers()) {
                 if(!gMusicMain.getPermissionService().hasPermission(player, "Update")) continue;
-                gMusicMain.getMessageService().sendMessage(player, "Plugin.plugin-update", "%Name%", GMusicMain.NAME, "%NewVersion%", latestVersion, "%Version%", gMusicMain.getDescription().getVersion(), "%Path%", gMusicMain.getDescription().getWebsite());
+                sendUpdateMessage(player);
             }
-            gMusicMain.getMessageService().sendMessage(Bukkit.getConsoleSender(), "Plugin.plugin-update", "%Name%", GMusicMain.NAME, "%NewVersion%", latestVersion, "%Version%", gMusicMain.getDescription().getVersion(), "%Path%", gMusicMain.getDescription().getWebsite());
+            sendUpdateMessage(Bukkit.getConsoleSender());
         });
     }
 
-    @SuppressWarnings("deprecation")
     public void checkForUpdates(Player player) {
         if(!gMusicMain.getConfigService().CHECK_FOR_UPDATE) return;
         if(!gMusicMain.getPermissionService().hasPermission(player, "Update")) return;
         checkVersion(() -> {
             if(isLatestVersion) return;
-            gMusicMain.getMessageService().sendMessage(player, "Plugin.plugin-update", "%Name%", GMusicMain.NAME, "%NewVersion%", latestVersion, "%Version%", gMusicMain.getDescription().getVersion(), "%Path%", gMusicMain.getDescription().getWebsite());
+            sendUpdateMessage(player);
         });
+    }
+
+    @SuppressWarnings("deprecation")
+    private void sendUpdateMessage(CommandSender target) {
+        String website = gMusicMain.getDescription().getWebsite();
+        Object path = target instanceof Player && gMusicMain.getMessageService() instanceof PaperMessageService ? new MessageService.RawReplacement("<click:open_url:'" + website + "'>" + website + "</click>") : website;
+        gMusicMain.getMessageService().sendMessage(target, "Plugin.plugin-update", "%Name%", GMusicMain.NAME, "%NewVersion%", latestVersion, "%Version%", gMusicMain.getDescription().getVersion(), "%Path%", path);
     }
 
     private void getGitHubVersion(Consumer<String> versionConsumer) {

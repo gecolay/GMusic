@@ -247,9 +247,9 @@ public class RadioService {
         playTimer(playState.getSong(), playState.getTimer());
     }
 
-    public void removeRadioPlayer(@NotNull Player Player) { radioPlayers.remove(Player); }
+    public void removeRadioPlayer(@NotNull Player player) { radioPlayers.remove(player); }
 
-    public void addRadioPlayer(@NotNull Player Player) { radioPlayers.add(Player); }
+    public void addRadioPlayer(@NotNull Player player) { radioPlayers.add(player); }
 
     public void removeRadioJukeBox(@NotNull UUID uuid) { radioJukeBoxBlocks.remove(uuid); }
 

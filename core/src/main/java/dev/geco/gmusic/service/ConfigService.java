@@ -56,15 +56,15 @@ public class ConfigService {
             try {
                 File configFile = new File(gMusicMain.getDataFolder(), "config.yml");
                 FileConfiguration config = YamlConfiguration.loadConfiguration(configFile);
-                InputStream configSteam = gMusicMain.getResource("config.yml");
-                if(configSteam != null) {
-                    FileConfiguration configSteamConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(configSteam, StandardCharsets.UTF_8));
-                    if(!config.getKeys(true).equals(configSteamConfig.getKeys(true))) {
-                        config.setDefaults(configSteamConfig);
+                InputStream configStream = gMusicMain.getResource("config.yml");
+                if(configStream != null) {
+                    FileConfiguration configStreamConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(configStream, StandardCharsets.UTF_8));
+                    if(!config.getKeys(true).equals(configStreamConfig.getKeys(true))) {
+                        config.setDefaults(configStreamConfig);
                         YamlConfigurationOptions options = (YamlConfigurationOptions) config.options();
                         options.parseComments(true).copyDefaults(true).width(500);
                         config.loadFromString(config.saveToString());
-                        for(String comments : config.getKeys(true)) config.setComments(comments, configSteamConfig.getComments(comments));
+                        for(String comments : config.getKeys(true)) config.setComments(comments, configStreamConfig.getComments(comments));
                         config.save(configFile);
                     }
                 } else gMusicMain.saveDefaultConfig();

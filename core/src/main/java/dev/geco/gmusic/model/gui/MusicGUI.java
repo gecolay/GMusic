@@ -81,7 +81,7 @@ public class MusicGUI {
         listener = new Listener() {
 
             @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
-            public void ICliE(InventoryClickEvent event) {
+            public void inventoryClickEvent(InventoryClickEvent event) {
                 if(!event.getInventory().equals(inventory)) return;
                 ClickType click = event.getClick();
                 if(gMusicMain.getVersionService().executeMethod(event.getView(), "getBottomInventory").equals(event.getClickedInventory())) {
@@ -146,13 +146,13 @@ public class MusicGUI {
             }
 
             @EventHandler
-            public void inventoryCloseEvent(InventoryCloseEvent Event) { if(Event.getInventory().equals(inventory)) close(false); }
+            public void inventoryCloseEvent(InventoryCloseEvent event) { if(event.getInventory().equals(inventory)) close(false); }
 
             @EventHandler (ignoreCancelled = true)
-            public void gMusicReloadEvent(GMusicReloadEvent Event) { if(Event.getPlugin().equals(gMusicMain)) close(true); }
+            public void gMusicReloadEvent(GMusicReloadEvent event) { if(event.getPlugin().equals(gMusicMain)) close(true); }
 
             @EventHandler
-            public void pluginDisableEvent(PluginDisableEvent Event) { if(Event.getPlugin().equals(gMusicMain)) close(true); }
+            public void pluginDisableEvent(PluginDisableEvent event) { if(event.getPlugin().equals(gMusicMain)) close(true); }
         };
 
         Bukkit.getPluginManager().registerEvents(listener, gMusicMain);

@@ -50,9 +50,9 @@ public class MusicInputGUI implements dev.geco.gmusic.model.gui.MusicInputGUI {
             }
 
             @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
-            public void PAnvE(PrepareAnvilEvent Event) {
-                if(!Event.getInventory().equals(inventory)) return;
-                org.bukkit.inventory.ItemStack result = Event.getResult();
+            public void prepareAnvilEvent(PrepareAnvilEvent event) {
+                if(!event.getInventory().equals(inventory)) return;
+                org.bukkit.inventory.ItemStack result = event.getResult();
                 if(result == null || !result.hasItemMeta()) return;
                 ItemMeta itemMeta = result.getItemMeta();
                 if(itemMeta == null) return;
@@ -60,13 +60,13 @@ public class MusicInputGUI implements dev.geco.gmusic.model.gui.MusicInputGUI {
                 if(validateCall != null) {
                     newInput = validateCall.call(itemMeta);
                     if(newInput == null) {
-                        Event.setResult(null);
+                        event.setResult(null);
                         return;
                     }
                 }
                 input = newInput;
                 result.setItemMeta(itemMeta);
-                Event.setResult(result);
+                event.setResult(result);
             }
 
             @EventHandler
