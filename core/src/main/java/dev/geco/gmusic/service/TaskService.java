@@ -71,6 +71,10 @@ public class TaskService {
     private void runDelayed(@NotNull Runnable runnable, boolean sync, @Nullable Entity entity, @Nullable Location location, long ticks) {
         if(!gMusicMain.isEnabled()) return;
         if(gMusicMain.supportsTaskFeature()) {
+            if(ticks <= 0) {
+                run(runnable, sync, entity, location);
+                return;
+            }
             if(entity != null) entity.getScheduler().runDelayed(gMusicMain, scheduledTask -> runnable.run(), null, ticks);
             else if(location != null) Bukkit.getRegionScheduler().runDelayed(gMusicMain, location, scheduledTask -> runnable.run(), ticks);
             else if(sync) Bukkit.getGlobalRegionScheduler().runDelayed(gMusicMain, scheduledTask -> runnable.run(), ticks);
